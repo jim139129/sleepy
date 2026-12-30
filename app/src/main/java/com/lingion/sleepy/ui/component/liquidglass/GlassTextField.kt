@@ -28,6 +28,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.error
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.VisualTransformation
+import com.lingion.sleepy.R
 import com.lingion.sleepy.ui.theme.SleepyTheme
 
 /** Keep labels, hints and validation in the normal field layout. Only the input well is glass. */
@@ -65,7 +66,7 @@ internal fun GlassTextField(
     val interactions = remember { MutableInteractionSource() }
     val focused by interactions.collectIsFocusedAsState()
     val style = LocalTextStyle.current
-    val errorMessage = if (isError) stringResource(androidx.compose.ui.R.string.default_error_message) else null
+    val errorMessage = if (isError) stringResource(R.string.field_invalid_input) else null
     CompositionLocalProvider(LocalTextSelectionColors provides colors.textSelectionColors) {
         BasicTextField(
             value = value,
